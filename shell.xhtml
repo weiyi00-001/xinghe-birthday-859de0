@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="format-detection" content="telephone=no"/>
+<title>星河生日蛋糕</title>
+<style>
+html,body{margin:0;padding:0;height:100%;background:radial-gradient(120% 90% at 50% 8%, #1b2260 0%, #080b26 70%);overflow:hidden}
+#s{position:fixed;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f3d9a4;font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.24em;font-size:16px;z-index:1;text-align:center}
+#s .t{font-size:22px;margin-bottom:14px;text-shadow:0 0 24px rgba(243,217,164,.45)}
+#s .m{font-size:12px;opacity:.7;letter-spacing:.18em}
+#s .d{margin-top:18px;font-size:14px;letter-spacing:0;animation:bl 1.4s ease-in-out infinite}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;display:block;background:#080b26;z-index:2}
+</style>
+</head>
+<body>
+<div id="s"><div class="t">✦ 星河生日蛋糕 ✦</div><div class="m">正在点亮星河，请稍候…</div><div class="d">｡･:*:･ﾟ★</div></div>
+<script type="text/javascript"><![CDATA[
+(function(){
+  var REPO = 'weiyi00-001/xinghe-birthday-859de0@main';
+  var MIRRORS = [
+    'https://testingcf.jsdelivr.net/gh/' + REPO + '/app.txt',
+    'https://gcore.jsdelivr.net/gh/' + REPO + '/app.txt',
+    'https://fastly.jsdelivr.net/gh/' + REPO + '/app.txt',
+    'https://cdn.jsdelivr.net/gh/' + REPO + '/app.txt',
+    'app.txt'
+  ];
+  var done = false;
+  function finish(html){
+    var f = document.createElementNS('http://www.w3.org/1999/xhtml', 'iframe');
+    f.setAttribute('title', '星河生日蛋糕');
+    f.setAttribute('allow', 'autoplay; fullscreen');
+    f.setAttribute('frameborder', '0');
+    f.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;border:0;display:block;background:#080b26;z-index:2';
+    document.body.appendChild(f);
+    try {
+      if ('srcdoc' in f) { f.srcdoc = html; }
+      else { f.src = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' })); }
+    } catch (e) {
+      f.src = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    }
+    setTimeout(function(){ var s = document.getElementById('s'); if (s && s.parentNode) { s.parentNode.removeChild(s); } }, 250);
+  }
+  function grab(url, ms, cb){
+    var x = new XMLHttpRequest();
+    var t = setTimeout(function(){ try { x.abort(); } catch (e) {} }, ms);
+    x.open('GET', url, true);
+    x.onload = function(){
+      clearTimeout(t);
+      if (x.status >= 200 && x.status < 300 && x.responseText && x.responseText.length > 200000) { cb(x.responseText); }
+    };
+    x.onerror = function(){ clearTimeout(t); };
+    try { x.send(); } catch (e) { clearTimeout(t); }
+  }
+  for (var i = 0; i < MIRRORS.length; i++) {
+    grab(MIRRORS[i], 20000, function(html){
+      if (done) return;
+      done = true;
+      finish(html);
+    });
+  }
+  setTimeout(function(){
+    if (!done) { var s = document.getElementById('s'); if (s) { s.textContent = '网络有点慢，请刷新页面重试～'; } }
+  }, 22000);
+})();
+]]></script>
+</body>
+</html>
